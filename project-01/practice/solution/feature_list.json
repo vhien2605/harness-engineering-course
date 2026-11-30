@@ -1,0 +1,38 @@
+{
+  "project": "project-01",
+  "description": "Build-from-scratch Electron knowledge base practice with minimal harness",
+  "features": [
+    {
+      "id": "window-launch",
+      "name": "Window Launch",
+      "description": "Electron app opens a BrowserWindow with correct dimensions and preload script",
+      "status": "pass",
+      "evidence": "npm run check/build/test all pass. Electron 33 smoke launch (KB_SMOKE_TEST=1) reported visible BrowserWindow with configured 1200x800 size, title 'Knowledge Base', app-shell mounted, and preloadLoaded=true (window.knowledgeBase.documents.list is callable). npm run dev also launches after the dev-script sandbox fallback. Smoke screenshot: /tmp/opencode/kb-smoke-final.png",
+      "testedAt": "2026-12-01T00:34:46+07:00"
+    },
+    {
+      "id": "document-list",
+      "name": "Document List Panel",
+      "description": "Left sidebar shows imported documents with empty state message",
+      "status": "pass",
+      "evidence": "Empty-profile launch showed sidebar with documentCount=0 and empty state 'No documents yet. Import a .txt or .md file to start building your knowledge base.' End-to-end smoke imported smoke-notes.md through the real file input; sidebar then showed documentCount=1 and 'smoke-notes Indexed · 1 chunk'.",
+      "testedAt": "2026-12-01T00:34:46+07:00"
+    },
+    {
+      "id": "question-panel",
+      "name": "Question Panel",
+      "description": "Bottom input bar accepts questions and submits via IPC",
+      "status": "pass",
+      "evidence": "Smoke flow entered 'What does the preload script do?' into the bottom question input and clicked Ask. The renderer called window.knowledgeBase.qa.ask through the preload bridge; the answer panel rendered the grounded answer, '85% confidence', 1 citation, and 1 persisted history item. Vitest Q&A service tests also pass (8/8).",
+      "testedAt": "2026-12-01T00:34:46+07:00"
+    },
+    {
+      "id": "data-directory",
+      "name": "Data Directory",
+      "description": "PersistenceService creates and manages userData/knowledge-base-data directory",
+      "status": "pass",
+      "evidence": "PersistenceService.initialize ran before window creation. Smoke report dataDirectoryExists=true with entries ['chunks','content','documents-meta.json','index','qa-history.json']. The directory path is also exposed through the app:data-directory IPC channel and shown in the status bar; documents, chunks, index metadata, and Q&A history were written during the flow.",
+      "testedAt": "2026-12-01T00:34:46+07:00"
+    }
+  ]
+}
